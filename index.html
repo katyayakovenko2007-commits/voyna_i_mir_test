@@ -1,0 +1,879 @@
+<<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по роману "Война и мир" Л.Н. Толстой</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f5f1e8;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(to bottom, #f5f1e8, #e8e2d1);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border: 1px solid #d4c4a8;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #8B4513;
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .instructions {
+            background-color: #f9f5eb;
+            padding: 15px;
+            border-left: 4px solid #8B4513;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f5eb;
+            border-radius: 8px;
+            border: 1px solid #e0d6c2;
+        }
+        
+        .question h3 {
+            color: #8B4513;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-number {
+            background-color: #8B4513;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            margin-bottom: 15px;
+            padding: 12px 0;
+        }
+        
+        .statement {
+            margin-bottom: 10px;
+            padding: 8px;
+            background-color: #f8f4e9;
+            border-radius: 5px;
+            border-left: 3px solid #d4c4a8;
+        }
+        
+        .true-false-options {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+        
+        .tf-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .tf-label:hover {
+            background-color: rgba(139, 69, 19, 0.1);
+        }
+        
+        .tf-text {
+            margin-left: 5px;
+        }
+        
+        input[type="radio"]:checked + .tf-text {
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        label {
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .matching-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .matching-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .matching-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: white;
+            border: 1px solid #d4c4a8;
+            border-radius: 5px;
+        }
+        
+        .matching-select {
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+            border: 1px solid #d4c4a8;
+            border-radius: 4px;
+        }
+        
+        .ordering-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .ordering-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background-color: white;
+            border: 1px solid #d4c4a8;
+            border-radius: 5px;
+            cursor: move;
+        }
+        
+        .ordering-item.dragging {
+            opacity: 0.5;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #d4c4a8;
+            border-radius: 5px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .quote {
+            font-style: italic;
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 3px solid #8B4513;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #6b3410;
+        }
+        
+        #result {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #f9f5eb;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0d6c2;
+        }
+        
+        .result-title {
+            color: #8B4513;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #8B4513;
+            margin: 20px 0;
+        }
+        
+        .feedback {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .correct-answers {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #8B4513;
+        }
+        
+        .correct-answers h4 {
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        
+        .answer-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 3px solid #2E8B57;
+        }
+        
+        .correct {
+            color: #2E8B57;
+            font-weight: bold;
+        }
+        
+        .wrong {
+            color: #B22222;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .matching-container {
+                flex-direction: column;
+            }
+            
+            .true-false-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Тест по роману "Война и мир" Л.Н. Толстой</h1>
+            <p class="subtitle">Проверьте знание текста и понимание идей великого романа</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Инструкция:</strong> Ответьте на все 10 вопросов разных форматов. После завершения нажмите кнопку "Проверить ответы" для получения результата и просмотра правильных ответов.</p>
+        </div>
+        
+        <form id="testForm">
+            <!-- Вопрос 1 -->
+            <div class="question">
+                <h3><span class="question-number">1</span> Вопрос на соответствие</h3>
+                <p>Установите соответствие между персонажем и его судьбой/поступком.</p>
+                
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <p><strong>Персонажи:</strong></p>
+                        <div class="matching-item">А) Андрей Болконский</div>
+                        <div class="matching-item">Б) Пьер Безухов</div>
+                        <div class="matching-item">В) Наташа Ростова</div>
+                        <div class="matching-item">Г) Федор Долохов</div>
+                    </div>
+                    
+                    <div class="matching-column">
+                        <p><strong>События:</strong></p>
+                        <div class="matching-item">
+                            <select class="matching-select" name="q1_character_A">
+                                <option value="">Выберите событие</option>
+                                <option value="1">Участие в дуэли, спасение ребенка из пожара, пленение</option>
+                                <option value="2">Смерть от ранения, полученного при Бородино</option>
+                                <option value="3">Попытка побега с Анатолем Курагиным</option>
+                                <option value="4">Прославлен как герой за захват французского офицера, но на самом деле проявил жестокость</option>
+                            </select>
+                        </div>
+                        <div class="matching-item">
+                            <select class="matching-select" name="q1_character_B">
+                                <option value="">Выберите событие</option>
+                                <option value="1">Участие в дуэли, спасение ребенка из пожара, пленение</option>
+                                <option value="2">Смерть от ранения, полученного при Бородино</option>
+                                <option value="3">Попытка побега с Анатолем Курагиным</option>
+                                <option value="4">Прославлен как герой за захват французского офицера, но на самом деле проявил жестокость</option>
+                            </select>
+                        </div>
+                        <div class="matching-item">
+                            <select class="matching-select" name="q1_character_C">
+                                <option value="">Выберите событие</option>
+                                <option value="1">Участие в дуэли, спасение ребенка из пожара, пленение</option>
+                                <option value="2">Смерть от ранения, полученного при Бородино</option>
+                                <option value="3">Попытка побега с Анатолем Курагиным</option>
+                                <option value="4">Прославлен как герой за захват французского офицера, но на самом деле проявил жестокость</option>
+                            </select>
+                        </div>
+                        <div class="matching-item">
+                            <select class="matching-select" name="q1_character_D">
+                                <option value="">Выберите событие</option>
+                                <option value="1">Участие в дуэли, спасение ребенка из пожара, пленение</option>
+                                <option value="2">Смерть от ранения, полученного при Бородино</option>
+                                <option value="3">Попытка побега с Анатолем Курагиным</option>
+                                <option value="4">Прославлен как герой за захват французского офицера, но на самом деле проявил жестокость</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 2 -->
+            <div class="question">
+                <h3><span class="question-number">2</span> Вопрос с выбором одного правильного ответа</h3>
+                <p>Какую первоначальную цель преследовал Пьер Безухов, вступив в масонскую ложу?</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q2" value="a">
+                            Обрести связи в высшем свете
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q2" value="b">
+                            Найти духовное обновление и смысл жизни
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q2" value="c">
+                            Исправить и усовершенствовать себя, а через это и общество
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q2" value="d">
+                            Получить поддержку в борьбе за наследство
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 3 -->
+            <div class="question">
+                <h3><span class="question-number">3</span> Вопрос на хронологию</h3>
+                <p>Расположите события из жизни Андрея Болконского в правильном хронологическом порядке (перетащите элементы):</p>
+                
+                <ul class="ordering-list" id="orderingList">
+                    <li class="ordering-item" data-value="1">Служба адъютантом у Кутузова</li>
+                    <li class="ordering-item" data-value="2">Участие в Аустерлицком сражении и «небо Аустерлица»</li>
+                    <li class="ordering-item" data-value="3">Смерть жены Лизы</li>
+                    <li class="ordering-item" data-value="4">Любовь к Наташе Ростовой и разочарование</li>
+                    <li class="ordering-item" data-value="5">Управление имениями и преобразования в деревне</li>
+                </ul>
+                <input type="hidden" id="q3_order" name="q3" value="">
+            </div>
+            
+            <!-- Вопрос 4 -->
+            <div class="question">
+                <h3><span class="question-number">4</span> Вопрос с развернутым ответом</h3>
+                <p>В чем заключается, по мысли Толстого, главная причина победы России в войне 1812 года? Ответьте, опираясь на ключевые тезисы автора.</p>
+                <textarea name="q4" placeholder="Введите ваш ответ здесь..."></textarea>
+                <p><small><em>Этот вопрос проверяется преподавателем вручную</em></small></p>
+            </div>
+            
+            <!-- Вопрос 5 -->
+            <div class="question">
+                <h3><span class="question-number">5</span> Вопрос на знание деталей</h3>
+                <p>Какую книгу Андрей Болконский увидел на поле Аустерлица у Наполеона? Что символизировал этот эпизод?</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q5" value="a">
+                            «Общественный договор» Руссо — символ ложных идей
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q5" value="b">
+                            «Жизнь Юлия Цезаря» — символ ничтожности кумира
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q5" value="c">
+                            «Илиаду» Гомера — символ вечности
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q5" value="d">
+                            Собственные мемуары Наполеона — символ тщеславия
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 6 (ИСПРАВЛЕННЫЙ) -->
+            <div class="question">
+                <h3><span class="question-number">6</span> Установите истинность утверждений (Верно/Неверно)</h3>
+                <p>Отметьте, является ли каждое из утверждений верным или неверным:</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <div class="statement">а) Кутузов, по мнению Толстого, является истинным выразителем народного духа, поэтому пассивно наблюдает за событиями, не мешая неизбежному ходу истории.</div>
+                        <div class="true-false-options">
+                            <label class="tf-label">
+                                <input type="radio" name="q6_a" value="true">
+                                <span class="tf-text">Верно</span>
+                            </label>
+                            <label class="tf-label">
+                                <input type="radio" name="q6_a" value="false">
+                                <span class="tf-text">Неверно</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option">
+                        <div class="statement">б) Элен Курагина умерла от болезни, ставшей следствием ее многочисленных любовных связей.</div>
+                        <div class="true-false-options">
+                            <label class="tf-label">
+                                <input type="radio" name="q6_b" value="true">
+                                <span class="tf-text">Верно</span>
+                            </label>
+                            <label class="tf-label">
+                                <input type="radio" name="q6_b" value="false">
+                                <span class="tf-text">Неверно</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option">
+                        <div class="statement">в) Старый князь Болконский перед смертью благословил свою дочь Марью на брак с Анатолем Курагиным.</div>
+                        <div class="true-false-options">
+                            <label class="tf-label">
+                                <input type="radio" name="q6_c" value="true">
+                                <span class="tf-text">Верно</span>
+                            </label>
+                            <label class="tf-label">
+                                <input type="radio" name="q6_c" value="false">
+                                <span class="tf-text">Неверно</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 7 -->
+            <div class="question">
+                <h3><span class="question-number">7</span> Вопрос на анализ цитаты</h3>
+                <div class="quote">«Шапку-то долой!.. Голова трещит. На то и война».</div>
+                <p>Кому из героев принадлежат эти слова и в каком контексте? О чем они свидетельствуют?</p>
+                <textarea name="q7" placeholder="Введите ваш ответ здесь..."></textarea>
+            </div>
+            
+            <!-- Вопрос 8 -->
+            <div class="question">
+                <h3><span class="question-number">8</span> Вопрос с выбором нескольких правильных ответов</h3>
+                <p>Какие из перечисленных пар героев можно назвать <strong>антиподами</strong> (идейными или нравственными противоположностями) в романе? Выберите 2-3 варианта.</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" name="q8" value="a">
+                            а) Андрей Болконский и Анатоль Курагин
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" name="q8" value="b">
+                            б) Наташа Ростова и Элен Курагина
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" name="q8" value="c">
+                            в) Пьер Безухов и Федор Долохов
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" name="q8" value="d">
+                            г) Кутузов и Наполеон
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" name="q8" value="e">
+                            д) Николай Ростов и Денисов
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 9 -->
+            <div class="question">
+                <h3><span class="question-number">9</span> Вопрос на определение героя по описанию</h3>
+                <div class="quote">«Она не удостаивала быть умной... Она не понимала всей силы своих взглядов... Она с таким удовольствием улыбалась, что улыбка не могла не заразить других».</div>
+                <p>О ком из героинь так пишет Толстой в начале романа?</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q9" value="a">
+                            Об Элен Курагиной
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q9" value="b">
+                            О Наташе Ростовой
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q9" value="c">
+                            О Марье Болконской
+                        </label>
+                    </div>
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q9" value="d">
+                            О Соне
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 10 -->
+            <div class="question">
+                <h3><span class="question-number">10</span> Вопрос-размышление (философский)</h3>
+                <p>Как связаны в финале романа судьбы Пьера Безухова и Николая Ростова с основной историко-философской мыслью Толстого? Дайте краткий ответ.</p>
+                <textarea name="q10" placeholder="Введите ваш ответ здесь..."></textarea>
+                <p><small><em>Этот вопрос проверяется преподавателем вручную</em></small></p>
+            </div>
+            
+            <div class="buttons">
+                <button type="button" id="submitBtn">Проверить ответы</button>
+                <button type="button" id="resetBtn">Начать заново</button>
+            </div>
+        </form>
+        
+        <div id="result">
+            <h2 class="result-title">Результаты теста</h2>
+            <div class="score" id="scoreDisplay">0/10</div>
+            <div class="feedback" id="feedbackText"></div>
+            
+            <div class="correct-answers">
+                <h4>Правильные ответы:</h4>
+                <div id="answersList"></div>
+            </div>
+            
+            <button type="button" id="retryBtn" style="margin-top: 20px;">Пройти тест еще раз</button>
+        </div>
+    </div>
+
+    <script>
+        // Правильные ответы
+        const correctAnswers = {
+            q1: {A: "2", B: "1", C: "3", D: "4"},
+            q2: "c",
+            q3: "1,2,3,5,4",
+            q4: "главная причина победы — «дубина народной войны», то есть стихийный патриотизм и сопротивление всего русского народа",
+            q5: "b",
+            q6: {a: "true", b: "false", c: "false"},
+            q7: "солдату, Аустерлиц, отступление",
+            q8: ["b", "c", "d"],
+            q9: "a",
+            q10: "оба находят свое призвание в частной, семейной жизни, что отражает идею Толстого о том, что история создается «роевыми» делами миллионов"
+        };
+        
+        // Функция для перетаскивания элементов (вопрос 3)
+        function setupDragAndDrop() {
+            const list = document.getElementById('orderingList');
+            let draggedItem = null;
+            
+            const items = list.querySelectorAll('.ordering-item');
+            items.forEach(item => {
+                item.setAttribute('draggable', 'true');
+                
+                item.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => this.classList.add('dragging'), 0);
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                    draggedItem = null;
+                    updateOrder();
+                });
+            });
+            
+            list.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(list, e.clientY);
+                const draggable = document.querySelector('.dragging');
+                
+                if (afterElement == null) {
+                    list.appendChild(draggable);
+                } else {
+                    list.insertBefore(draggable, afterElement);
+                }
+            });
+        }
+        
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.ordering-item:not(.dragging)')];
+            
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+        
+        function updateOrder() {
+            const items = document.querySelectorAll('#orderingList .ordering-item');
+            const order = Array.from(items).map(item => item.getAttribute('data-value')).join(',');
+            document.getElementById('q3_order').value = order;
+        }
+        
+        // Проверка ответов
+        function checkAnswers() {
+            let score = 0;
+            const maxScore = 10;
+            let resultsHTML = "";
+            
+            // Вопрос 1
+            const q1_A = document.querySelector('select[name="q1_character_A"]').value;
+            const q1_B = document.querySelector('select[name="q1_character_B"]').value;
+            const q1_C = document.querySelector('select[name="q1_character_C"]').value;
+            const q1_D = document.querySelector('select[name="q1_character_D"]').value;
+            
+            let q1Correct = 0;
+            if (q1_A === correctAnswers.q1.A) q1Correct++;
+            if (q1_B === correctAnswers.q1.B) q1Correct++;
+            if (q1_C === correctAnswers.q1.C) q1Correct++;
+            if (q1_D === correctAnswers.q1.D) q1Correct++;
+            
+            if (q1Correct === 4) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 1:</strong> ${q1Correct}/4 правильных соответствий</p>
+                <p class="correct">Правильно: А-2, Б-1, В-3, Г-4</p>
+            </div>`;
+            
+            // Вопрос 2
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q2Answer = q2 ? q2.value : '';
+            const isQ2Correct = q2Answer === correctAnswers.q2;
+            if (isQ2Correct) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 2:</strong> ${isQ2Correct ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно</span>'}</p>
+                <p class="correct">Правильный ответ: Исправить и усовершенствовать себя, а через это и общество</p>
+            </div>`;
+            
+            // Вопрос 3
+            const q3 = document.getElementById('q3_order').value;
+            const isQ3Correct = q3 === correctAnswers.q3;
+            if (isQ3Correct) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 3:</strong> ${isQ3Correct ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно</span>'}</p>
+                <p class="correct">Правильный порядок: 1, 2, 3, 5, 4</p>
+                <p>Ваш порядок: ${q3 || 'не установлен'}</p>
+            </div>`;
+            
+            // Вопрос 4 (только показывает правильный ответ)
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 4:</strong> Развернутый ответ (проверяется преподавателем)</p>
+                <p class="correct">Пример правильного ответа: По мысли Толстого, главная причина победы — «дубина народной войны», то есть стихийный патриотизм и сопротивление всего русского народа (партизаны, оставление Москвы, общая нравственная правота), а не гениальность полководцев или успешные диспозиции.</p>
+            </div>`;
+            
+            // Вопрос 5
+            const q5 = document.querySelector('input[name="q5"]:checked');
+            const q5Answer = q5 ? q5.value : '';
+            const isQ5Correct = q5Answer === correctAnswers.q5;
+            if (isQ5Correct) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 5:</strong> ${isQ5Correct ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно</span>'}</p>
+                <p class="correct">Правильный ответ: «Жизнь Юлия Цезаря» — символ ничтожности кумира</p>
+            </div>`;
+            
+            // Вопрос 6
+            const q6_a = document.querySelector('input[name="q6_a"]:checked');
+            const q6_b = document.querySelector('input[name="q6_b"]:checked');
+            const q6_c = document.querySelector('input[name="q6_c"]:checked');
+            
+            let q6Correct = 0;
+            if (q6_a && q6_a.value === correctAnswers.q6.a) q6Correct++;
+            if (q6_b && q6_b.value === correctAnswers.q6.b) q6Correct++;
+            if (q6_c && q6_c.value === correctAnswers.q6.c) q6Correct++;
+            
+            if (q6Correct === 3) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 6:</strong> ${q6Correct}/3 правильных ответов</p>
+                <p class="correct">Правильно: а) Верно, б) Неверно, в) Неверно</p>
+            </div>`;
+            
+            // Вопрос 7 (проверка по ключевым словам)
+            const q7 = document.querySelector('textarea[name="q7"]').value.toLowerCase();
+            const q7Keywords = correctAnswers.q7.split(', ');
+            let q7Matches = 0;
+            
+            q7Keywords.forEach(keyword => {
+                if (q7.includes(keyword.toLowerCase())) q7Matches++;
+            });
+            
+            if (q7Matches >= 2) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 7:</strong> ${q7Matches >= 2 ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно или неполно</span>'}</p>
+                <p class="correct">Правильный ответ: Слова солдата во время отступления русских войск после Аустерлица. Свидетельствуют о простом, трезвом, народном взгляде на войну как на тяжелую работу.</p>
+            </div>`;
+            
+            // Вопрос 8
+            const q8Checkboxes = document.querySelectorAll('input[name="q8"]:checked');
+            const q8Answers = Array.from(q8Checkboxes).map(cb => cb.value);
+            const isQ8Correct = q8Answers.length === correctAnswers.q8.length && 
+                               q8Answers.every(val => correctAnswers.q8.includes(val));
+            
+            if (isQ8Correct) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 8:</strong> ${isQ8Correct ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно</span>'}</p>
+                <p class="correct">Правильные ответы: б, в, г</p>
+                <p>Ваши ответы: ${q8Answers.length > 0 ? q8Answers.join(', ') : 'нет ответа'}</p>
+            </div>`;
+            
+            // Вопрос 9
+            const q9 = document.querySelector('input[name="q9"]:checked');
+            const q9Answer = q9 ? q9.value : '';
+            const isQ9Correct = q9Answer === correctAnswers.q9;
+            if (isQ9Correct) score += 1;
+            
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 9:</strong> ${isQ9Correct ? '<span class="correct">Правильно</span>' : '<span class="wrong">Неправильно</span>'}</p>
+                <p class="correct">Правильный ответ: Об Элен Курагиной</p>
+            </div>`;
+            
+            // Вопрос 10 (только показывает правильный ответ)
+            resultsHTML += `<div class="answer-item">
+                <p><strong>Вопрос 10:</strong> Развернутый ответ (проверяется преподавателем)</p>
+                <p class="correct">Пример правильного ответа: Оба находят свое истинное призвание не в «большой истории», а в частной, семейной жизни и общественной деятельности на низовом уровне. Это отражает идею Толстого о том, что смысл и движение истории создаются не «великими людьми», а совокупностью маленьких, частных, «роевых» дел миллионов.</p>
+            </div>`;
+            
+            // Показ результата
+            document.getElementById('scoreDisplay').textContent = `${score}/${maxScore}`;
+            document.getElementById('answersList').innerHTML = resultsHTML;
+            
+            // Текст обратной связи
+            let feedbackText = "";
+            if (score >= 9) {
+                feedbackText = "Браво! Вы знаете роман как свои пять пальцев и глубоко понимаете идеи Толстого.";
+            } else if (score >= 6) {
+                feedbackText = "Хороший результат! Вы уверенно ориентируетесь в сюжете, но некоторые детали и философские аспекты стоит повторить.";
+            } else if (score >= 4) {
+                feedbackText = "Неплохо, но есть над чем поработать. Рекомендуем перечитать ключевые эпизоды романа.";
+            } else {
+                feedbackText = "Роман стоит перечитать внимательнее! Обратите внимание на ключевые эпизоды и характеры героев.";
+            }
+            
+            document.getElementById('feedbackText').textContent = feedbackText;
+            
+            // Показываем блок с результатами
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('testForm').style.display = 'none';
+            
+            // Прокручиваем к результатам
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Сброс теста
+        function resetTest() {
+            document.getElementById('testForm').reset();
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('testForm').style.display = 'block';
+            
+            // Сбрасываем порядок в вопросе 3
+            const list = document.getElementById('orderingList');
+            const items = Array.from(list.querySelectorAll('.ordering-item'));
+            items.sort((a, b) => parseInt(a.getAttribute('data-value')) - parseInt(b.getAttribute('data-value')));
+            items.forEach(item => list.appendChild(item));
+            updateOrder();
+        }
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            setupDragAndDrop();
+            updateOrder();
+            
+            document.getElementById('submitBtn').addEventListener('click', checkAnswers);
+            document.getElementById('resetBtn').addEventListener('click', resetTest);
+            document.getElementById('retryBtn').addEventListener('click', resetTest);
+        });
+    </script>
+</body>
+</html>
